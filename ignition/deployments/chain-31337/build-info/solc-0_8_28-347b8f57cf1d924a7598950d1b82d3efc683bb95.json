@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-347b8f57cf1d924a7598950d1b82d3efc683bb95",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/MyContract.sol": "project/contracts/MyContract.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/MyContract.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract MyContract {\r\n\r\n    function getCurrentUser() external view returns (address) {\r\n        return msg.sender;\r\n    }\r\n\r\n    function sendEther(address payable to) external payable {\r\n        require(msg.value > 0, \"Amount must be greater than 0\");\r\n\r\n        (bool success, ) = to.call{value: msg.value}(\"\");\r\n        require(success, \"Transfer failed\");\r\n    }\r\n\r\n    receive() external payable {}\r\n}\r\n"
+      }
+    }
+  }
+}
